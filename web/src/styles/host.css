@@ -1,0 +1,772 @@
+/* Пульт ведущего: шапка, панели, настройка игры и экраны действий. */
+
+.host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.host-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--panel-border);
+  background: rgba(8, 13, 36, 0.84);
+  backdrop-filter: blur(12px);
+}
+
+.host-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.host-brand__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #3f63ff, #6d3dff);
+  box-shadow: 0 8px 20px rgba(52, 80, 220, 0.4);
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.host-brand__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.host-brand__subtitle {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.host-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.conn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 6px;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.conn-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.conn-status--online {
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(52, 211, 153, 0.1);
+  color: #7ff0c8;
+}
+
+.conn-status--offline {
+  border-color: rgba(255, 93, 108, 0.35);
+  background: rgba(255, 93, 108, 0.12);
+  color: #ffc2c7;
+}
+
+.host-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 22px 20px 70px;
+}
+
+/* ---------- Панели ---------- */
+
+.panel {
+  padding: 22px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 10px 40px rgba(2, 6, 24, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+.panel__header {
+  margin-bottom: 16px;
+}
+
+.panel__header h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.panel__header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* ---------- Настройка игры ---------- */
+
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.setup__players {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 86px;
+}
+
+.setup__players .panel__header {
+  margin-bottom: 2px;
+}
+
+.player-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-input__num {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(98, 124, 255, 0.14);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.setup__start {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ---------- Библиотека пакетов ---------- */
+
+.pack-library {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pack-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pack-url {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 8px;
+}
+
+.pack-url .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-empty {
+  padding: 18px;
+  border: 1px dashed var(--panel-border-strong);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pack-card {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: rgba(8, 13, 38, 0.45);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pack-card:hover {
+  border-color: var(--panel-border-strong);
+}
+
+.pack-card--selected {
+  border-color: var(--gold);
+  background: rgba(246, 196, 83, 0.08);
+  box-shadow: 0 0 0 1px rgba(246, 196, 83, 0.35);
+}
+
+.pack-card__main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.pack-card__radio {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 2px solid var(--panel-border-strong);
+  border-radius: 50%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pack-card--selected .pack-card__radio {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 4px #141c44, inset 0 0 0 10px var(--gold);
+  background: var(--gold);
+}
+
+.pack-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pack-card__title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pack-card__meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.pack-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.pack-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* ---------- Предпросмотр пакета ---------- */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.preview__about {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.preview__theme h3 {
+  margin: 0 0 8px;
+  color: #aebfff;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.preview__theme ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview__theme li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(8, 13, 38, 0.45);
+}
+
+.preview__value {
+  flex: 0 0 auto;
+  min-width: 46px;
+  color: var(--gold);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview__content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.preview__question {
+  line-height: 1.4;
+}
+
+.preview__answer {
+  color: #8ff3cc;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.preview__theme--final {
+  padding: 14px 16px;
+  border: 1px dashed rgba(246, 196, 83, 0.42);
+  border-radius: 14px;
+  background: rgba(246, 196, 83, 0.06);
+}
+
+.preview__theme--final .preview__answer {
+  margin-top: 6px;
+}
+
+/* ---------- Экран табло на пульте ---------- */
+
+.control--board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.host-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.host-board__theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: linear-gradient(165deg, #3f63ff 0%, #6d3dff 100%);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.host-board__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 6px;
+  border: 1px solid rgba(140, 168, 255, 0.28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #22337f 0%, #131e56 100%);
+  color: var(--gold-soft);
+  font-size: clamp(1.05rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.host-board__cell:not(:disabled):hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(246, 196, 83, 0.3);
+  transform: translateY(-2px);
+}
+
+.host-board__cell--closed {
+  border-color: rgba(120, 140, 220, 0.1);
+  background: rgba(10, 16, 44, 0.5);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.host-board__cell--empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+.control__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- Игроки на пульте ---------- */
+
+.scores-panel .panel__header {
+  margin-bottom: 10px;
+}
+
+.host-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.host-score {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(128, 156, 255, 0.1);
+}
+
+.host-score:last-child {
+  border-bottom: none;
+}
+
+.host-score__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.host-score__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.host-score__value {
+  color: var(--gold);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.host-score__value.negative {
+  color: #ff8e99;
+}
+
+.host-score__edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.host-score__edit .input {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+/* ---------- Общие блоки пульта ---------- */
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* ---------- Финал: ставки ---------- */
+
+.wager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wager-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(8, 13, 38, 0.45);
+}
+
+.wager-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wager-row__name {
+  font-weight: 700;
+}
+
+.wager-row__score {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.wager-row__control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wager-row__limit {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.wager-row .form-hint {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+/* ---------- Финал: оценка ответов ---------- */
+
+.judge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.judge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(8, 13, 38, 0.45);
+}
+
+.judge-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.judge-row__name {
+  font-weight: 700;
+}
+
+.judge-row__wager {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-row__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.judge-row__result {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-row__result--correct {
+  background: rgba(52, 211, 153, 0.14);
+  color: #8ff3cc;
+}
+
+.judge-row__result--wrong {
+  background: rgba(255, 93, 108, 0.14);
+  color: #ffc2c7;
+}
+
+.judge-row__result--skipped {
+  background: rgba(142, 156, 201, 0.14);
+  color: var(--text-soft);
+}
+
+/* ---------- Итоги игры на пульте ---------- */
+
+.action-panel--finished {
+  text-align: center;
+}
+
+.finished-control__title {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.final-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.final-standings li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(128, 156, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 13, 38, 0.45);
+}
+
+.final-standings li.is-winner {
+  border-color: rgba(246, 196, 83, 0.5);
+  background: linear-gradient(90deg, rgba(246, 196, 83, 0.2), rgba(246, 196, 83, 0.04));
+}
+
+.final-standings__place {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(98, 124, 255, 0.16);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.final-standings__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.final-standings__score {
+  color: var(--gold);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Адаптивность пульта ---------- */
+
+@media (max-width: 960px) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .setup__players {
+    position: static;
+  }
+
+  .control--board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .host-header {
+    padding: 10px 14px;
+  }
+
+  .host-main {
+    padding: 14px 12px 60px;
+  }
+
+  .panel,
+  .action-panel {
+    padding: 16px;
+  }
+
+  .host-board {
+    gap: 5px;
+  }
+
+  .host-board__theme {
+    padding: 7px 3px;
+    font-size: 0.72rem;
+  }
+
+  .host-board__cell {
+    min-height: 48px;
+    font-size: 0.95rem;
+  }
+
+  .action-stake {
+    margin-left: 0;
+  }
+}
