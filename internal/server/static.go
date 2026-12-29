@@ -37,9 +37,10 @@ func (s *Server) spaHandler() http.Handler {
 			return
 		}
 
-		// Эти адреса обслуживает React: /board — табло, /host — пульт ведущего.
+		// Эти адреса обслуживает React: /board — табло, /host — пульт ведущего,
+		// /play — кнопка игрока на телефоне.
 		switch r.URL.Path {
-		case "/", "/board", "/board/", "/host", "/host/":
+		case "/", "/board", "/board/", "/host", "/host/", "/play", "/play/":
 			serveIndex(w, s.assets)
 			return
 		}

@@ -39,9 +39,10 @@ type Server struct {
 
 	// mu защищает state и undo. Действия выполняются под mu.Lock,
 	// чтение состояния для представлений и SSE — под mu.RLock.
-	mu    sync.RWMutex
-	state *game.Game
-	undo  *game.Game
+	mu           sync.RWMutex
+	state        *game.Game
+	undo         *game.Game
+	playerTokens map[string]string // токен игрока → id игрока текущей игры
 
 	handler http.Handler
 }
@@ -68,16 +69,21 @@ func New(cfg Config) (*Server, error) {
 	if err != nil {
 		return nil, fmt.Errorf("загрузить снимок отмены: %w", err)
 	}
+	playerTokens, err := cfg.Store.LoadPlayerTokens(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("загрузить токены игроков: %w", err)
+	}
 
 	s := &Server{
-		store:    cfg.Store,
-		token:    cfg.Token,
-		packsDir: cfg.PacksDir,
-		assets:   cfg.Assets,
-		logger:   logger,
-		hub:      newHub(),
-		state:    state,
-		undo:     undo,
+		store:        cfg.Store,
+		token:        cfg.Token,
+		packsDir:     cfg.PacksDir,
+		assets:       cfg.Assets,
+		logger:       logger,
+		hub:          newHub(),
+		state:        state,
+		undo:         undo,
+		playerTokens: playerTokens,
 	}
 	s.handler = s.routes()
 	return s, nil
@@ -97,6 +103,12 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("GET /api/state", s.handleState)
 	mux.HandleFunc("GET /api/events", s.handleEvents)
 	mux.HandleFunc("GET /api/packs", s.handleListPacks)
+
+	// Подключение телефонов игроков: токен игрока выдаётся сервером при выборе
+	// своего имени и не даёт доступа к действиям ведущего.
+	mux.HandleFunc("POST /api/players/join", s.handleJoinPlayer)
+	mux.HandleFunc("GET /api/players/me", s.handlePlayerMe)
+	mux.HandleFunc("POST /api/play/buzz", s.handleBuzz)
 
 	// Методы ведущего: требуют заголовок Authorization: Bearer <токен>.
 	mux.Handle("GET /api/host/state", s.requireHost(s.handleHostState))

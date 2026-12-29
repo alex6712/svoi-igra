@@ -4,6 +4,7 @@ import { App } from './App';
 import './styles/base.css';
 import './styles/board.css';
 import './styles/host.css';
+import './styles/play.css';
 
 const container = document.getElementById('root');
 if (!container) {

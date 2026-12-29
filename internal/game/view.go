@@ -44,6 +44,7 @@ type QuestionView struct {
 	Type      QuestionType `json:"type"`
 	Stake     int          `json:"stake"`
 	Responder string       `json:"responder,omitempty"`
+	Buzzes    []string     `json:"buzzes,omitempty"`
 	Answer    string       `json:"answer,omitempty"`
 	MinStake  int          `json:"minStake,omitempty"`
 	MaxStake  int          `json:"maxStake,omitempty"`
@@ -106,6 +107,7 @@ func BuildView(g *Game, host bool) View {
 				Type:      question.Type,
 				Stake:     g.Current.Stake,
 				Responder: g.Current.Responder,
+				Buzzes:    append([]string(nil), g.Current.Buzzes...),
 			}
 			if question.Type == QuestionCatInBag && g.Current.Responder == "" {
 				// До назначения отвечающего вопрос и его тип — тайна даже для пульта.

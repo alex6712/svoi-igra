@@ -12,9 +12,10 @@ import (
 
 // Ключи таблицы settings.
 const (
-	keyHostToken   = "host_token"
-	keyCurrentGame = "current_game"
-	keyUndoGame    = "undo_game"
+	keyHostToken    = "host_token"
+	keyCurrentGame  = "current_game"
+	keyUndoGame     = "undo_game"
+	keyPlayerTokens = "player_tokens"
 )
 
 // HostToken возвращает сохранённый токен ведущего или пустую строку.
@@ -25,6 +26,38 @@ func (s *Store) HostToken(ctx context.Context) (string, error) {
 // SaveHostToken сохраняет токен ведущего.
 func (s *Store) SaveHostToken(ctx context.Context, token string) error {
 	return s.setSetting(ctx, keyHostToken, token)
+}
+
+// LoadPlayerTokens возвращает сохранённые токены игроков (токен → id игрока).
+// Если токенов ещё нет, возвращается пустая карта.
+func (s *Store) LoadPlayerTokens(ctx context.Context) (map[string]string, error) {
+	raw, err := s.setting(ctx, keyPlayerTokens)
+	if err != nil {
+		return nil, err
+	}
+	tokens := make(map[string]string)
+	if raw == "" {
+		return tokens, nil
+	}
+	if err := json.Unmarshal([]byte(raw), &tokens); err != nil {
+		return nil, fmt.Errorf("разобрать токены игроков: %w", err)
+	}
+	if tokens == nil {
+		tokens = make(map[string]string)
+	}
+	return tokens, nil
+}
+
+// SavePlayerTokens сохраняет токены игроков; пустая карта удаляет сохранение.
+func (s *Store) SavePlayerTokens(ctx context.Context, tokens map[string]string) error {
+	if len(tokens) == 0 {
+		return s.deleteSetting(ctx, keyPlayerTokens)
+	}
+	data, err := json.Marshal(tokens)
+	if err != nil {
+		return fmt.Errorf("сериализовать токены игроков: %w", err)
+	}
+	return s.setSetting(ctx, keyPlayerTokens, string(data))
 }
 
 // LoadGame возвращает текущую игру или nil, если игры нет.

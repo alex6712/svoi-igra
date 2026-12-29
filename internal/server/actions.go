@@ -125,6 +125,9 @@ func (s *Server) startGameLocked(ctx context.Context, action game.Action) error 
 	if err := s.store.SaveGame(ctx, next); err != nil {
 		return fmt.Errorf("сохранить игру: %w", err)
 	}
+	if err := s.clearPlayerTokensLocked(ctx); err != nil {
+		return err
+	}
 	s.state = next
 	s.undo = nil
 	return nil
@@ -138,6 +141,9 @@ func (s *Server) resetGameLocked(ctx context.Context) error {
 	}
 	if err := s.store.ClearUndo(ctx); err != nil {
 		return fmt.Errorf("очистить снимок отмены: %w", err)
+	}
+	if err := s.clearPlayerTokensLocked(ctx); err != nil {
+		return err
 	}
 	s.state = nil
 	s.undo = nil

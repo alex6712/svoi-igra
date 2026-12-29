@@ -43,6 +43,9 @@ type CurrentQuestion struct {
 	// у «Кота в мешке» появляется после AssignCat.
 	Stake     int    `json:"stake"`
 	Responder string `json:"responder,omitempty"`
+	// Buzzes — идентификаторы игроков в порядке нажатия кнопки на телефонах.
+	// Первый элемент — тот, кто нажал первым. Сбрасывается вместе с вопросом.
+	Buzzes []string `json:"buzzes,omitempty"`
 }
 
 // Result — итог только что разыгранного вопроса. Показывается на табло,
@@ -207,6 +210,45 @@ func (g *Game) AssignCat(playerID string, stake int) error {
 	g.Current.Responder = playerID
 	g.Current.Stake = stake
 	g.Phase = PhaseQuestion
+	return nil
+}
+
+// Buzz записывает нажатие кнопки игроком на обычном открытом вопросе.
+// Порядок вызовов определяет порядок нажатий: первый вызов — победитель.
+// Повторное нажатие того же игрока отклоняется.
+func (g *Game) Buzz(playerID string) error {
+	if g.Phase != PhaseQuestion || g.Current == nil {
+		return conflictf("кнопка работает только на открытом вопросе, текущая фаза — %q", g.Phase)
+	}
+	_, question, ok := g.currentCell()
+	if !ok {
+		return conflictf("открытый вопрос не найден в пакете")
+	}
+	if question.Type == QuestionCatInBag || g.Current.Responder != "" {
+		return conflictf("на вопрос «Кот в мешке» отвечает назначенный игрок, кнопка не используется")
+	}
+	if g.player(playerID) == nil {
+		return conflictf("игрок %q не найден", playerID)
+	}
+	for _, existing := range g.Current.Buzzes {
+		if existing == playerID {
+			return conflictf("игрок %q уже нажимал кнопку на этом вопросе", playerID)
+		}
+	}
+	g.Current.Buzzes = append(g.Current.Buzzes, playerID)
+	return nil
+}
+
+// ResetBuzzes очищает список нажатий текущего вопроса, чтобы игроки могли
+// нажать кнопку заново (например, если первый ответил неверно).
+func (g *Game) ResetBuzzes() error {
+	if g.Phase != PhaseQuestion || g.Current == nil {
+		return conflictf("сбросить нажатия можно только на открытом вопросе, текущая фаза — %q", g.Phase)
+	}
+	if len(g.Current.Buzzes) == 0 {
+		return conflictf("на этом вопросе ещё никто не нажимал кнопку")
+	}
+	g.Current.Buzzes = nil
 	return nil
 }
 

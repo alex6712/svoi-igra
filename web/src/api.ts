@@ -75,8 +75,25 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return data as T;
 }
 
+export interface JoinPlayerResponse {
+  playerId: string;
+  token: string;
+}
+
 export const api = {
   hostState: (token: string) => request<GameView>('/api/host/state', { token }),
+
+  joinPlayer: (playerId: string) =>
+    request<JoinPlayerResponse>('/api/players/join', {
+      method: 'POST',
+      body: { playerId },
+    }),
+
+  playerMe: (token: string) =>
+    request<{ playerId: string }>('/api/players/me', { token }),
+
+  buzz: (token: string) =>
+    request<GameView>('/api/play/buzz', { method: 'POST', token, body: {} }),
 
   action: (token: string, action: ActionPayload) =>
     request<GameView>('/api/game/actions', { method: 'POST', token, body: action }),

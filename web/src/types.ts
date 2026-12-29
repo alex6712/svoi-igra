@@ -44,6 +44,8 @@ export interface QuestionView {
   type: QuestionType;
   stake: number;
   responder?: string;
+  /** Идентификаторы нажавших кнопку в порядке нажатия; первый — победитель. */
+  buzzes?: string[];
   /** Правильный ответ приходит только в состоянии для ведущего. */
   answer?: string;
   minStake?: number;
@@ -147,6 +149,7 @@ export type ActionPayload =
   | { type: 'assign_cat'; playerId: string; stake: number }
   | { type: 'award_answer'; playerId: string }
   | { type: 'judge_cat'; correct: boolean }
+  | { type: 'reset_buzzes' }
   | { type: 'no_answer' }
   | { type: 'next_question' }
   | { type: 'start_final' }

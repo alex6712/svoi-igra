@@ -35,6 +35,16 @@ function loadLastPlayers(): string[] {
   return ['', '', ''];
 }
 
+/** Адрес страницы игрока для подсказки на пульте. */
+function joinHint(): string {
+  const localHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+  if (localHosts.has(window.location.hostname)) {
+    const port = window.location.port || '8080';
+    return `http://<IP-компьютера>:${port}/play`;
+  }
+  return `${window.location.origin}/play`;
+}
+
 /** Стартовый экран пульта: выбор пакета, состав игроков и запуск игры. */
 export function SetupScreen({ token, busy, run, notify }: SetupScreenProps) {
   const [packs, setPacks] = useState<PackSummary[] | null>(null);
@@ -178,6 +188,12 @@ export function SetupScreen({ token, busy, run, notify }: SetupScreenProps) {
         >
           <IconPlus /> Добавить игрока
         </button>
+
+        <p className="form-hint">
+          Чтобы игроки нажимали кнопку с телефонов, откройте на них{' '}
+          <code>{joinHint()}</code>. Если этот адрес не открывается с телефона, запустите сервер с
+          флагом <code>-addr 0.0.0.0:8080</code>.
+        </p>
 
         {playersError && filled.length > 0 && (
           <div className="form-hint form-hint--warn">{playersError}</div>

@@ -247,7 +247,7 @@ func TestHostEndpointsRequireToken(t *testing.T) {
 func TestStaticAndSPA(t *testing.T) {
 	e := newTestEnv(t, nil)
 
-	for _, path := range []string{"/", "/board", "/board/", "/host", "/host/"} {
+	for _, path := range []string{"/", "/board", "/board/", "/host", "/host/", "/play", "/play/"} {
 		res := e.request(http.MethodGet, path, nil, nil)
 		requireStatus(t, res, http.StatusOK)
 		if !strings.Contains(string(res.Body), "<title>Своя игра</title>") {

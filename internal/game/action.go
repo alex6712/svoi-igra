@@ -11,6 +11,7 @@ const (
 	ActionAssignCat           = "assign_cat"
 	ActionAwardAnswer         = "award_answer"
 	ActionJudgeCat            = "judge_cat"
+	ActionResetBuzzes         = "reset_buzzes"
 	ActionNoAnswer            = "no_answer"
 	ActionNextQuestion        = "next_question"
 	ActionStartFinal          = "start_final"
@@ -31,6 +32,7 @@ const (
 //	assign_cat            playerId, stake
 //	award_answer          playerId
 //	judge_cat             correct
+//	reset_buzzes          —
 //	no_answer             —
 //	next_question         —
 //	start_final           —
@@ -58,7 +60,7 @@ type Action struct {
 func IsGameAction(actionType string) bool {
 	switch actionType {
 	case ActionOpenQuestion, ActionAssignCat, ActionAwardAnswer, ActionJudgeCat,
-		ActionNoAnswer, ActionNextQuestion, ActionStartFinal, ActionSetFinalWagers,
+		ActionResetBuzzes, ActionNoAnswer, ActionNextQuestion, ActionStartFinal, ActionSetFinalWagers,
 		ActionRevealFinalQuestion, ActionRevealFinalAnswer, ActionJudgeFinal,
 		ActionFinishGame, ActionAdjustScore:
 		return true
@@ -96,6 +98,9 @@ func (g *Game) Apply(action Action) error {
 			return invalidf("для judge_cat нужно поле correct")
 		}
 		return g.JudgeCat(*action.Correct)
+
+	case ActionResetBuzzes:
+		return g.ResetBuzzes()
 
 	case ActionNoAnswer:
 		return g.NoAnswer()
